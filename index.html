@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMART HOME – Premium 3D House Rental Finder</title>
+  <meta name="description" content="Discover luxury villas, modern apartments, and independent rental homes across Bengaluru, Mysuru, Chennai, and Hyderabad with SMART HOME." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Page Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-cube">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p>SMART HOME</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Header & Navigation -->
+  <header id="navbar" class="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="brand-logo">
+        <span class="brand-icon"><i class="fa-solid fa-house-chimney"></i></span>
+        <span class="brand-text">SMART <strong>HOME</strong></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#properties" class="nav-link">Properties</a>
+        <a href="#map-discovery" class="nav-link">Map Discovery</a>
+        <a href="#list-property" class="nav-link">List Property</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="admin.html" class="nav-link nav-admin"><i class="fa-solid fa-shield-halved"></i> Admin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="favNavBtn" class="icon-btn" title="View Saved Favorites" aria-label="View Saved Favorites">
+          <i class="fa-regular fa-heart"></i>
+          <span id="favCountBadge" class="badge-count">0</span>
+        </button>
+
+        <button id="themeToggle" class="icon-btn" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <a href="#book-visit" class="btn btn-primary btn-sm hide-mobile">
+          <i class="fa-regular fa-calendar-check"></i> Book Visit
+        </a>
+
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Parallax & 3D Floating Cards -->
+  <section id="hero" class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <div class="hero-left reveal">
+        <span class="hero-pill">
+          <i class="fa-solid fa-sparkles"></i> Next-Gen 3D Property Discovery
+        </span>
+        <h1 class="hero-title">Find Your Dream Home, Anywhere.</h1>
+        <p class="hero-subtitle">
+          Discover beautiful homes, apartments and rental properties in your favourite location.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#properties" class="btn btn-primary btn-lg">
+            <span>Explore Properties</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#list-property" class="btn btn-glass btn-lg">
+            <i class="fa-solid fa-plus"></i>
+            <span>List Your Property</span>
+          </a>
+        </div>
+
+        <!-- Floating Glassmorphism Statistics -->
+        <div class="hero-stats">
+          <div class="stat-glass">
+            <div class="stat-icon"><i class="fa-solid fa-building"></i></div>
+            <div>
+              <h3 class="counter" data-target="500" data-suffix="+">0+</h3>
+              <p>Properties</p>
+            </div>
+          </div>
+          <div class="stat-glass">
+            <div class="stat-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <h3 class="counter" data-target="100" data-suffix="+">0+</h3>
+              <p>Locations</p>
+            </div>
+          </div>
+          <div class="stat-glass">
+            <div class="stat-icon"><i class="fa-solid fa-face-smile"></i></div>
+            <div>
+              <h3 class="counter" data-target="1000" data-suffix="+">0+</h3>
+              <p>Happy Customers</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Floating Showcase Card -->
+      <div class="hero-right reveal">
+        <div class="hero-3d-card" id="hero3dCard">
+          <div class="hero-3d-badge">Featured Residence</div>
+          <img
+            src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80"
+            alt="Luxury Modern Villa"
+            onerror="this.src='assets/images/fallback-house.svg'"
+          />
+          <div class="hero-3d-info">
+            <div>
+              <span class="tag-emerald">Luxury Villa</span>
+              <h4>Emerald Crest Villa</h4>
+              <p><i class="fa-solid fa-location-dot"></i> Yelahanka, Bengaluru</p>
+            </div>
+            <div class="hero-3d-price">
+              <strong>₹42,000</strong>
+              <span>/month</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smart Location Search Floating Panel -->
+  <section class="search-section">
+    <div class="container">
+      <form id="smartSearchForm" class="smart-search-panel glass-panel" autocomplete="off">
+        <div class="search-header">
+          <div>
+            <h2><i class="fa-solid fa-magnifying-glass-location"></i> Smart Location Search</h2>
+            <p>Search verified homes by city, neighborhood, budget, or paste a Google Maps link</p>
+          </div>
+          <div class="quick-cities">
+            <span>Popular:</span>
+            <button type="button" class="quick-city-chip" data-city="Yelahanka">Yelahanka</button>
+            <button type="button" class="quick-city-chip" data-city="Whitefield">Whitefield</button>
+            <button type="button" class="quick-city-chip" data-city="Indiranagar">Indiranagar</button>
+            <button type="button" class="quick-city-chip" data-city="Mysuru">Mysuru</button>
+            <button type="button" class="quick-city-chip" data-city="Chennai">Chennai</button>
+            <button type="button" class="quick-city-chip" data-city="Hyderabad">Hyderabad</button>
+          </div>
+        </div>
+
+        <div class="search-grid">
+          <div class="search-field autocomplete-wrapper">
+            <label for="searchLocation"><i class="fa-solid fa-location-dot"></i> City or Location</label>
+            <input
+              type="text"
+              id="searchLocation"
+              placeholder="e.g. Yelahanka, Bengaluru"
+              aria-label="Enter city or location"
+            />
+            <ul id="locationSuggestions" class="autocomplete-list" hidden></ul>
+          </div>
+
+          <div class="search-field">
+            <label for="searchType"><i class="fa-solid fa-house"></i> Property Type</label>
+            <select id="searchType">
+              <option value="all">All Types</option>
+              <option value="Apartment">Apartment</option>
+              <option value="Villa">Villa</option>
+              <option value="Independent House">Independent House</option>
+            </select>
+          </div>
+
+          <div class="search-field">
+            <label for="searchMinRent"><i class="fa-solid fa-indian-rupee-sign"></i> Min Rent</label>
+            <input type="number" id="searchMinRent" placeholder="₹ 8,000" min="0" step="1000" />
+          </div>
+
+          <div class="search-field">
+            <label for="searchMaxRent"><i class="fa-solid fa-indian-rupee-sign"></i> Max Rent</label>
+            <input type="number" id="searchMaxRent" placeholder="₹ 25,000" min="0" step="1000" />
+          </div>
+
+          <div class="search-field">
+            <label for="searchBhk"><i class="fa-solid fa-bed"></i> Bedrooms</label>
+            <select id="searchBhk">
+              <option value="all">Any BHK</option>
+              <option value="1">1 BHK</option>
+              <option value="2">2 BHK</option>
+              <option value="3">3 BHK</option>
+              <option value="4">4 BHK</option>
+            </select>
+          </div>
+
+          <div class="search-submit">
+            <button type="submit" class="btn btn-primary btn-search">
+              <i class="fa-solid fa-search"></i> Search
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Property Collection & Advanced Filtering -->
+  <section id="properties" class="section properties-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="section-tag">Curated Residences</span>
+          <h2 class="section-title">Explore Premium Rental Properties</h2>
+          <p class="section-subtitle">Handpicked 3D-interactive residences across top neighborhoods</p>
+        </div>
+        <div class="results-meta">
+          <span id="resultsCount" class="results-pill">Showing 18 properties</span>
+        </div>
+      </div>
+
+      <!-- Advanced Filters Bar -->
+      <div class="filters-bar glass-panel reveal">
+        <div class="filter-group">
+          <label for="filterLocation">Location</label>
+          <select id="filterLocation">
+            <option value="all">All Locations</option>
+            <option value="Bengaluru">Bengaluru (All)</option>
+            <option value="Yelahanka">Yelahanka</option>
+            <option value="Whitefield">Whitefield</option>
+            <option value="Electronic City">Electronic City</option>
+            <option value="Hebbal">Hebbal</option>
+            <option value="Jayanagar">Jayanagar</option>
+            <option value="Indiranagar">Indiranagar</option>
+            <option value="Mysuru">Mysuru</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Hyderabad">Hyderabad</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterPrice">Price Range</label>
+          <select id="filterPrice">
+            <option value="all">Any Budget</option>
+            <option value="0-15000">Under ₹15,000</option>
+            <option value="15000-25000">₹15,000 – ₹25,000</option>
+            <option value="25000-45000">₹25,000 – ₹45,000</option>
+            <option value="45000-999999">₹45,000+</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterBhk">Bedrooms</label>
+          <select id="filterBhk">
+            <option value="all">All BHK</option>
+            <option value="1">1 BHK</option>
+            <option value="2">2 BHK</option>
+            <option value="3">3 BHK</option>
+            <option value="4">4 BHK</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterType">Property Type</label>
+          <select id="filterType">
+            <option value="all">All Types</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Independent House">Independent House</option>
+            <option value="Villa">Villa</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterFurnishing">Furnishing</label>
+          <select id="filterFurnishing">
+            <option value="all">Any Furnishing</option>
+            <option value="Fully Furnished">Fully Furnished</option>
+            <option value="Semi Furnished">Semi Furnished</option>
+            <option value="Unfurnished">Unfurnished</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="sortBy">Sort By</label>
+          <select id="sortBy">
+            <option value="newest">Newest Listings</option>
+            <option value="price-asc">Lowest Price</option>
+            <option value="price-desc">Highest Price</option>
+          </select>
+        </div>
+
+        <div class="filter-actions">
+          <button type="button" id="toggleFavoritesOnly" class="btn btn-outline btn-sm">
+            <i class="fa-regular fa-heart"></i> Favorites
+          </button>
+          <button type="button" id="resetFiltersBtn" class="btn btn-ghost btn-sm">
+            <i class="fa-solid fa-rotate-left"></i> Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Quick Pills -->
+      <div class="category-pills reveal">
+        <button class="cat-pill active" data-category="all">All Homes</button>
+        <button class="cat-pill" data-category="Luxury Villas">Luxury Villas</button>
+        <button class="cat-pill" data-category="Modern Apartments">Modern Apartments</button>
+        <button class="cat-pill" data-category="Independent Houses">Independent Houses</button>
+        <button class="cat-pill" data-category="Budget Rental Homes">Budget Rental Homes</button>
+        <button class="cat-pill" data-category="Family Homes">Family Homes</button>
+        <button class="cat-pill" data-category="Fully Furnished Flats">Fully Furnished Flats</button>
+      </div>
+
+      <!-- Property Grid -->
+      <div id="propertyGrid" class="property-grid"></div>
+
+      <!-- Empty Search Results State -->
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-illustration">
+          <i class="fa-solid fa-house-circle-xmark"></i>
+        </div>
+        <h3>No Matching Properties Found</h3>
+        <p id="emptyStateMsg">
+          We couldn't find any demo properties matching your current search or filters. Try another location like Yelahanka, Whitefield, Mysuru, Chennai, or Hyderabad.
+        </p>
+        <button type="button" id="emptyResetBtn" class="btn btn-primary">
+          <i class="fa-solid fa-rotate-left"></i> Show All Properties
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Location & Map Discovery Section -->
+  <section id="map-discovery" class="section map-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="section-tag">Neighborhood Explorer</span>
+          <h2 class="section-title">Location & Map Discovery</h2>
+          <p class="section-subtitle">Select any property to inspect its neighborhood and sample nearby amenities on the interactive map</p>
+        </div>
+      </div>
+
+      <div class="map-layout reveal">
+        <div class="map-sidebar glass-panel">
+          <div class="map-select-box">
+            <label for="mapPropertySelect">Select Property to Locate</label>
+            <select id="mapPropertySelect"></select>
+          </div>
+
+          <div id="selectedMapDetails" class="selected-map-card"></div>
+
+          <div class="nearby-amenities">
+            <h4>Nearby Essentials <small>(Sample Info)</small></h4>
+            <ul id="nearbyList" class="nearby-list"></ul>
+          </div>
+        </div>
+
+        <div class="map-wrapper glass-panel">
+          <div id="leafletMap" class="leaflet-map"></div>
+          <a class="btn btn-primary" href="https://maps.app.goo.gl/8UkBNTnaUxuN2DCP6" target="_blank" rel="noopener noreferrer" style="margin-top: 12px;">
+            <i class="fa-solid fa-map-location-dot"></i> Open location in Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Book a Property Visit Section -->
+  <section id="book-visit" class="section booking-section">
+    <div class="container">
+      <div class="booking-grid reveal">
+        <div class="booking-info">
+          <span class="section-tag">Schedule Tour</span>
+          <h2 class="section-title">Book a Private Property Visit</h2>
+          <p class="section-subtitle">
+            Experience your future home in person. Choose your preferred date and time, and receive an instant booking reference number.
+          </p>
+
+          <div class="booking-perks">
+            <div class="perk-item">
+              <i class="fa-solid fa-clock"></i>
+              <div>
+                <h4>Flexible Scheduling</h4>
+                <p>Morning, afternoon, and weekend slots available.</p>
+              </div>
+            </div>
+            <div class="perk-item">
+              <i class="fa-solid fa-shield-check"></i>
+              <div>
+                <h4>Verified Listings</h4>
+                <p>Every sample home includes transparent rent and specs.</p>
+              </div>
+            </div>
+            <div class="perk-item">
+              <i class="fa-solid fa-bookmark"></i>
+              <div>
+                <h4>Instant Confirmation</h4>
+                <p>Saved locally with a unique reference ID for your records.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-form-card glass-panel">
+          <form id="bookingForm" novalidate>
+            <h3>Request a Visit</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookName">Customer Name *</label>
+                <input type="text" id="bookName" placeholder="e.g. Aarav Sharma" required />
+              </div>
+              <div class="form-group">
+                <label for="bookMobile">Mobile Number *</label>
+                <input type="tel" id="bookMobile" placeholder="10-digit mobile number" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookEmail">Email Address *</label>
+                <input type="email" id="bookEmail" placeholder="name@example.com" required />
+              </div>
+              <div class="form-group">
+                <label for="bookProperty">Property Name *</label>
+                <select id="bookProperty" required></select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookDate">Preferred Visit Date *</label>
+                <input type="date" id="bookDate" required />
+              </div>
+              <div class="form-group">
+                <label for="bookTime">Preferred Time *</label>
+                <select id="bookTime" required>
+                  <option value="">Select time slot</option>
+                  <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+                  <option value="11:30 AM - 12:30 PM">11:30 AM - 12:30 PM</option>
+                  <option value="02:00 PM - 03:00 PM">02:00 PM - 03:00 PM</option>
+                  <option value="04:00 PM - 05:00 PM">04:00 PM - 05:00 PM</option>
+                  <option value="05:30 PM - 06:30 PM">05:30 PM - 06:30 PM</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              <i class="fa-regular fa-calendar-check"></i> Confirm Property Visit
+            </button>
+          </form>
+
+          <!-- Booking Confirmation Banner -->
+          <div id="bookingConfirmation" class="booking-confirmation" hidden>
+            <div class="confirm-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h3>Visit Confirmed!</h3>
+            <p>Your property tour has been scheduled and saved.</p>
+            <div class="ref-box">
+              <span>Booking Reference</span>
+              <strong id="bookingRefCode">SH-000000</strong>
+            </div>
+            <p id="bookingSummaryText" class="confirm-summary"></p>
+            <button type="button" id="newBookingBtn" class="btn btn-outline btn-sm">
+              Book Another Visit
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- List Your Property Section -->
+  <section id="list-property" class="section add-property-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="section-tag">For Owners & Hosts</span>
+          <h2 class="section-title">List Your Property on SMART HOME</h2>
+          <p class="section-subtitle">Submit your rental property and see it appear live in the collection immediately</p>
+        </div>
+      </div>
+
+      <form id="addPropertyForm" class="add-property-card glass-panel reveal" novalidate>
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label for="propOwner">Owner Name *</label>
+            <input type="text" id="propOwner" placeholder="e.g. Rajesh Nair" required />
+          </div>
+          <div class="form-group">
+            <label for="propTitle">Property Name *</label>
+            <input type="text" id="propTitle" placeholder="e.g. Skyline Emerald Residency" required />
+          </div>
+          <div class="form-group">
+            <label for="propLocation">Location *</label>
+            <input type="text" id="propLocation" placeholder="e.g. Yelahanka, Bengaluru" required />
+          </div>
+
+          <div class="form-group">
+            <label for="propRent">Monthly Rent (₹) *</label>
+            <input type="number" id="propRent" placeholder="e.g. 22000" min="1000" required />
+          </div>
+          <div class="form-group">
+            <label for="propBhk">BHK *</label>
+            <select id="propBhk" required>
+              <option value="1">1 BHK</option>
+              <option value="2" selected>2 BHK</option>
+              <option value="3">3 BHK</option>
+              <option value="4">4 BHK</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="propBathrooms">Bathrooms *</label>
+            <input type="number" id="propBathrooms" placeholder="e.g. 2" min="1" max="10" value="2" required />
+          </div>
+
+          <div class="form-group">
+            <label for="propSqft">Square Feet *</label>
+            <input type="number" id="propSqft" placeholder="e.g. 1250" min="200" required />
+          </div>
+          <div class="form-group">
+            <label for="propType">Property Type *</label>
+            <select id="propType" required>
+              <option value="Apartment">Apartment</option>
+              <option value="Independent House">Independent House</option>
+              <option value="Villa">Villa</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="propFurnishing">Furnishing *</label>
+            <select id="propFurnishing" required>
+              <option value="Fully Furnished">Fully Furnished</option>
+              <option value="Semi Furnished">Semi Furnished</option>
+              <option value="Unfurnished">Unfurnished</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row upload-row">
+          <div class="form-group">
+            <label for="propImageFile">Upload Property Image</label>
+            <input type="file" id="propImageFile" accept="image/*" />
+            <small class="form-hint">Optional: upload a photo from your device or leave blank for a curated luxury photo.</small>
+          </div>
+          <div class="form-group">
+            <label for="propDescription">Description *</label>
+            <textarea id="propDescription" rows="3" placeholder="Describe highlights, ventilation, parking, and nearby landmarks..." required></textarea>
+          </div>
+        </div>
+
+        <div class="add-property-footer">
+          <div id="imagePreviewBox" class="image-preview-box" hidden>
+            <img id="imagePreviewImg" src="" alt="Preview" />
+            <span>Preview ready</span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Publish Property Listing
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="section about-section">
+    <div class="container about-grid reveal">
+      <div class="about-visual">
+        <div class="about-card-3d">
+          <img
+            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+            alt="Modern Smart Home Architecture"
+            onerror="this.src='assets/images/fallback-house.svg'"
+          />
+          <div class="about-float-badge">
+            <i class="fa-solid fa-award"></i>
+            <div>
+              <strong>4.9 / 5 Rating</strong>
+              <span>Trusted by 1,000+ Renters</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <span class="section-tag">About SMART HOME</span>
+        <h2 class="section-title">Reimagining How You Find Your Next Home</h2>
+        <p>
+          SMART HOME blends architectural elegance with intuitive digital discovery. Whether you are searching for a serene villa in Yelahanka, a tech-corridor apartment in Whitefield, or a heritage-inspired home in Mysuru, our platform makes house hunting effortless.
+        </p>
+        <div class="about-features">
+          <div class="about-feature"><i class="fa-solid fa-check-circle"></i> 3D Interactive Property Cards</div>
+          <div class="about-feature"><i class="fa-solid fa-check-circle"></i> Instant Neighborhood Map Insights</div>
+          <div class="about-feature"><i class="fa-solid fa-check-circle"></i> Transparent Monthly Rentals</div>
+          <div class="about-feature"><i class="fa-solid fa-check-circle"></i> One-Click Visit Scheduling</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Testimonials -->
+  <section class="section testimonials-section">
+    <div class="container">
+      <div class="section-header center reveal">
+        <span class="section-tag">Happy Residents</span>
+        <h2 class="section-title">What Our Customers Say</h2>
+      </div>
+
+      <div class="testimonials-grid reveal">
+        <article class="testimonial-card glass-panel">
+          <div class="stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p>"Found a gorgeous 2 BHK in Yelahanka within ten minutes. The budget filters and instant visit booking made moving to Bengaluru stress-free."</p>
+          <div class="testimonial-author">
+            <div class="avatar">AN</div>
+            <div>
+              <strong>Ananya Nair</strong>
+              <span>Product Designer, Bengaluru</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card glass-panel">
+          <div class="stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p>"The map discovery view helped us compare commute times and nearby schools in Whitefield before even stepping out for a tour."</p>
+          <div class="testimonial-author">
+            <div class="avatar">RK</div>
+            <div>
+              <strong>Rohan Kulkarni</strong>
+              <span>Software Architect, Whitefield</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card glass-panel">
+          <div class="stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+          </div>
+          <p>"Listing our independent house in Mysuru took less than two minutes, and the 3D presentation makes our home look truly premium."</p>
+          <div class="testimonial-author">
+            <div class="avatar">MP</div>
+            <div>
+              <strong>Meera Prakash</strong>
+              <span>Property Owner, Mysuru</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Newsletter Section -->
+  <section id="contact" class="section contact-section">
+    <div class="container contact-grid reveal">
+      <div class="contact-card glass-panel">
+        <span class="section-tag">Get In Touch</span>
+        <h2>Contact SMART HOME</h2>
+        <p>Have questions about a rental or want help finding the right neighborhood? Reach out to our concierge team.</p>
+
+        <div class="contact-details">
+          <div><i class="fa-solid fa-phone"></i> +91 80 4123 8900</div>
+          <div><i class="fa-solid fa-envelope"></i> concierge@smarthome-rentals.demo</div>
+          <div><i class="fa-solid fa-location-dot"></i> 100 Feet Road, Indiranagar, Bengaluru</div>
+        </div>
+
+        <form id="newsletterForm" class="newsletter-form">
+          <label for="newsletterEmail">Subscribe to Weekly Rental Alerts</label>
+          <div class="newsletter-input-group">
+            <input type="email" id="newsletterEmail" placeholder="Enter your email" required />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </div>
+        </form>
+      </div>
+
+      <form id="contactForm" class="contact-form-card glass-panel">
+        <h3>Send Us a Message</h3>
+        <div class="form-group">
+          <label for="contactName">Your Name</label>
+          <input type="text" id="contactName" placeholder="Full name" required />
+        </div>
+        <div class="form-group">
+          <label for="contactEmail">Email Address</label>
+          <input type="email" id="contactEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="contactMsg">Message</label>
+          <textarea id="contactMsg" rows="4" placeholder="Tell us what kind of home you're looking for..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          <i class="fa-solid fa-paper-plane"></i> Send Message
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="brand-logo">
+          <span class="brand-icon"><i class="fa-solid fa-house-chimney"></i></span>
+          <span class="brand-text">SMART <strong>HOME</strong></span>
+        </a>
+        <p>Premium 3D house rental discovery platform built for modern renters and property owners.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <a href="#properties">All Properties</a>
+        <a href="#map-discovery">Map Discovery</a>
+        <a href="#book-visit">Book a Visit</a>
+        <a href="#list-property">List Your Property</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Locations</h4>
+        <a href="#properties" data-footer-city="Yelahanka">Yelahanka, Bengaluru</a>
+        <a href="#properties" data-footer-city="Whitefield">Whitefield, Bengaluru</a>
+        <a href="#properties" data-footer-city="Mysuru">Mysuru</a>
+        <a href="#properties" data-footer-city="Chennai">Chennai & Hyderabad</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Platform</h4>
+        <a href="admin.html">Admin Dashboard</a>
+        <a href="property-details.html?id=1">Featured Property</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 SMART HOME Rentals. Frontend Demo Application (LocalStorage Powered).</p>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Property Details Modal -->
+  <div id="propertyModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog glass-panel">
+      <button id="closeModalBtn" class="modal-close" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Contact Button & Back to Top -->
+  <a
+    href="https://wa.me/918041238900?text=Hi%20SMART%20HOME%2C%20I%20am%20looking%20for%20a%20rental%20property."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-whatsapp"
+    title="Chat on WhatsApp"
+    aria-label="Chat on WhatsApp"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <button id="backToTopBtn" class="back-to-top" title="Back to Top" aria-label="Back to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Main Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>

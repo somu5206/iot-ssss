@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#1c2541"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <g fill="none" stroke="url(#accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(260,120)">
+    <path d="M20 120 L140 25 L260 120"/>
+    <path d="M50 100 L50 220 L230 220 L230 100"/>
+    <rect x="115" y="145" width="50" height="75" rx="4"/>
+    <rect x="70" y="125" width="32" height="32" rx="4"/>
+    <rect x="178" y="125" width="32" height="32" rx="4"/>
+  </g>
+  <text x="400" y="395" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600" letter-spacing="2">SMART HOME LUXURY RENTALS</text>
+</svg>
